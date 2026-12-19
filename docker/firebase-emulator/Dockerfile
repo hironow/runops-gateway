@@ -1,11 +1,8 @@
 # Firebase emulator image with the Pub/Sub + Firestore emulators
 # pre-installed.
 #
-# firebase-tools >= 14 requires JDK 21+, so we base on eclipse-temurin's
-# official noble (Ubuntu 24.04) JRE 21 image and add Node.js 22 on top.
-# (Earlier we used node:22-slim + openjdk-17, but firebase-tools dropped
-# JDK 17 support — see ADR 0026.)
-FROM eclipse-temurin:21-jre-noble
+# firebase-tools requires Java 25 or newer to start the emulators.
+FROM eclipse-temurin:25-jre-noble
 
 # Node.js 22 from NodeSource (matches the previous node:22-slim baseline)
 # plus curl for healthchecks and ca-certificates / gnupg for the apt key.
